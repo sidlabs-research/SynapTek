@@ -26,6 +26,8 @@ python3 scripts/build_site.py
 
 Commit the regenerated files in `site/`. Don't hand-edit the generated HTML, because the next regeneration overwrites it.
 
+Also regenerate after editing `site/assets/css/styles.css` or `site/assets/js/main.js`. Pages link to them with a content-hash query string (`styles.css?v=…`) so visitors never mix new HTML with a stylesheet or script still cached by their browser or by Cloudflare. Without regeneration, the old hash stays and caches keep serving the previous file.
+
 ## Preview locally
 
 ```bash
