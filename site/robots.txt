@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sidlabs-research.github.io/SynapTek/sitemap.xml
+Sitemap: https://synap-tek.com/sitemap.xml
