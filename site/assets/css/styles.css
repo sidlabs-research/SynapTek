@@ -671,6 +671,129 @@ p { margin: 0 0 1em; }
 .mini-stat dt.warm { color: var(--saffron-bright); }
 .mini-stat dd { margin: 6px 0 0; font-size: 0.86rem; color: var(--muted-on-dark); line-height: 1.4; }
 
+/* Product carousel: without JS every slide is listed; with JS one slide shows at a time */
+.carousel { --gap: 24px; --interval: 7s; }
+.carousel-bar { display: none; }
+.carousel-track { display: grid; gap: var(--gap); }
+.carousel-slide { margin: 0; }
+.js .carousel-bar { display: flex; align-items: stretch; gap: 16px; margin-bottom: 20px; }
+.js .carousel-viewport { overflow: hidden; border-radius: 26px; }
+.js .carousel-track {
+  display: flex;
+  gap: var(--gap);
+  transform: translateX(calc(var(--i, 0) * -1 * (100% + var(--gap))));
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.js .carousel-slide { flex: 0 0 100%; transition: opacity 0.6s ease; }
+.js .carousel-slide[inert] { opacity: 0.35; }
+
+.carousel-tabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.ct {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--mist);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.ct:hover { background: #fff; border-color: #c9d6e6; }
+.ct[aria-selected="true"] {
+  background: #fff;
+  border-color: var(--teal);
+  box-shadow: 0 12px 28px rgba(11, 31, 58, 0.1);
+}
+.ct-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px; height: 38px;
+  border-radius: 11px;
+  background: rgba(0, 168, 157, 0.12);
+  color: var(--teal-ink);
+}
+.ct-icon svg { width: 20px; height: 20px; }
+.ct[aria-selected="true"] .ct-icon { background: var(--navy); color: var(--teal-bright); }
+.ct-text { display: grid; min-width: 0; }
+.ct-name { font-family: var(--font-head); font-weight: 800; font-size: 1.02rem; color: var(--navy); }
+.ct-domain {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--slate);
+}
+.ct-progress {
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--saffron);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+}
+.carousel.is-playing .ct.is-timing .ct-progress { opacity: 1; animation: ct-progress var(--interval) linear forwards; }
+.carousel.is-playing.is-hovered .ct.is-timing .ct-progress { animation-play-state: paused; }
+@keyframes ct-progress { to { transform: scaleX(1); } }
+
+.carousel-controls { display: flex; align-items: center; gap: 8px; }
+.cc-btn {
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.cc-btn:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.cc-btn svg { width: 20px; height: 20px; }
+.cc-btn .i-play, .carousel.is-playing .cc-btn .i-pause { display: block; }
+.cc-btn .i-pause, .carousel.is-playing .cc-btn .i-play { display: none; }
+
+@media (max-width: 960px) {
+  .js .carousel-bar { flex-direction: column; }
+  .carousel-tabs {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    margin: -4px;
+    padding: 4px;
+  }
+  .carousel-tabs::-webkit-scrollbar { display: none; }
+  .ct { flex: 0 0 auto; scroll-snap-align: start; }
+  .carousel-controls { justify-content: flex-end; }
+}
+@media (max-width: 640px) {
+  .ct { padding: 10px 14px 12px; }
+  .ct-icon { width: 32px; height: 32px; }
+  .ct-domain { display: none; }
+  .js .carousel-viewport { border-radius: 22px; }
+  .mini-stats { gap: 10px; }
+  .mini-stat { padding: 16px 14px; }
+  .mini-stat dt { font-size: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Auto-rotation needs the progress animation, so reduced-motion users get manual controls only. */
+  .cc-btn[data-carousel-toggle] { display: none; }
+}
+
 .accent-bar { overflow: hidden; }
 .accent-bar::before {
   content: "";
@@ -1033,7 +1156,7 @@ td { color: var(--slate); }
 
 @media (max-width: 640px) {
   .container { width: min(1200px, 100% - 32px); }
-  .grid-2, .grid-3, .grid-4, .grid-5, .stats, .contact-cards, .steps, .steps[style*="--cols: 4"], .mini-stats { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4, .grid-5, .stats, .contact-cards, .steps, .steps[style*="--cols: 4"] { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 36px; }
   .stack div { grid-template-columns: 1fr; gap: 4px; }
   .panel-row { grid-template-columns: 34px 1fr; }

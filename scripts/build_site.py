@@ -31,6 +31,10 @@ _P = {
     "check": '<path d="M5 12.5l4.5 4.5L19 7"/>',
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "chev": '<path d="m6 9 6 6 6-6"/>',
+    "chevl": '<path d="m15 6-6 6 6 6"/>',
+    "chevr": '<path d="m9 6 6 6-6 6"/>',
+    "pause": '<path d="M9 5v14M15 5v14"/>',
+    "play": '<path d="M7.5 5v14L19 12z"/>',
     "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
     "close": '<path d="M6 6l12 12M18 6 6 18"/>',
     "mail": '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
@@ -357,8 +361,9 @@ def build_home():
     hero_panel = panel("Assurance workspace", [
         ("lens", "CoveLens · GIGW 3.0 pre-screen", "All 50 Annexure II points reported", "Human review", ""),
         ("chip", "FirmGuard · Release comparison", "Firmware v2.4 compared with v2.3", "Evidence pack", "warm"),
+        ("badge", "CertForge · Readiness profile", "Signed catalog · every gap stays visible", "Auditable", "cool"),
         ("wave", "Wirefault · Robustness trace", "Every test case mapped to an ITSAR clause", "Traceable", ""),
-        ("net", "V6Verity · Core conformance", "RFC 8200 · RFC 4861 · RFC 4862", "Readiness", "cool"),
+        ("net", "V6Verity · Core conformance", "RFC 8200 · RFC 4861 · RFC 4862", "Readiness", "warm"),
     ], foot=("sha256 9f2c…a71e", "✓ integrity verified"), label="Illustration of a SynapTek assurance workspace")
 
     standards = [
@@ -367,22 +372,78 @@ def build_home():
     ]
     std = "".join(f"<li><strong>{a}</strong><span>{b}</span></li>" for a, b in standards)
 
-    others = []
-    detail = {
-        "firmguard": ["Source + firmware analysis", "Offline scanner core", "GitHub Enterprise"],
-        "certforge": ["Signed assessment catalogs", "Honest result states", "Offline by default"],
-        "wirefault": ["Open protocol-model DSL", "ITSAR clause mapping", "PCAP evidence"],
-        "v6verity": ["RFC-traceable tests", "Real packet plane", "Readiness reports"],
+    # Every figure below is taken from the matching product page; keep them in sync.
+    showcase = {
+        "covelens": ("Flagship · Digital public services",
+                     "GIGW 3.0 and WCAG 2.2 accessibility scanning, guided manual testing and audit-ready evidence for government websites, from first scan to signed-off evidence.",
+                     ["Automated pre-screening across all 50 GIGW Annexure II points", "Guided manual protocols with independent sign-off", "Integrity-hashed <em>gigw-pack</em> evidence bundles"],
+                     [("50/50", "GIGW accessibility points in every report"), ("46", "points with guided manual protocols"),
+                      ("10,000", "link destinations checked per scan"), ("0", "automated “pass” claims. Humans sign off")],
+                     ("Book a pilot", mailto("CoveLens GIGW readiness pilot"))),
+        "firmguard": ("Connected devices",
+                      "Customer-hosted firmware security assurance for CCTV and IoT builders. One assessment covers firmware source and the shipped root filesystem, without either leaving your network.",
+                      ["Source analysis and safe firmware extraction in one assessment", "Release-to-release comparison against a pinned assessment", "Findings published to GitHub Enterprise Cloud or Server"],
+                      [("2", "inputs in one assessment: source and firmware"), ("3", "editions: Code, Binary and Scanner Core"),
+                       ("SARIF", "and Checks published to GitHub Enterprise"), ("0", "uploads of source or firmware during analysis")],
+                      ("Request a briefing", mailto("FirmGuard product briefing"))),
+        "certforge": ("Connected devices · Certification readiness",
+                      "Turn firmware, authorised device observations, operator declarations and signed assessment catalogs into auditable evidence for IoTSCS-P01 workflows.",
+                      ["Profiles selected from vendor-signed assessment catalogs", "Every job records catalog version, profiles and omitted checks", "Incomplete and unsupported results stay visible, never collapsed into a pass"],
+                      [("7", "distinct result states, never collapsed into “no findings”"), ("3", "evidence sources: firmware, device and declarations"),
+                       ("Signed", "assessment catalogs, verified before use"), ("0", "telemetry or vendor callbacks in the Local Edition")],
+                      ("Request a briefing", mailto("CertForge product briefing"))),
+        "wirefault": ("In development · Networks &amp; telecom",
+                      "Protocol fuzzing and robustness testing that checks network equipment behaves safely under malformed, unexpected or hostile input, with evidence mapped to NCCS ITSAR clauses.",
+                      ["Open, documented protocol-model DSL for custom and proprietary protocols", "Every test case traces back to an ITSAR clause", "Self-hosted in your lab, with PCAP evidence and crash triage"],
+                      [("~55", "target protocol suites, scoped to the ITSAR list"), ("15", "suites planned for the M1 MVP"),
+                       ("4", "platform pillars beyond a mutation engine"), ("3", "milestones to full protocol parity")],
+                      ("Ask about early access", mailto("Wirefault early access"))),
+        "v6verity": ("Networks &amp; telecom",
+                     "IPv6 conformance, interoperability, regression and diagnostics, so you walk into formal IPv6 Ready Logo testing already knowing where your product stands.",
+                     ["Tests mapped to RFCs and IPv6 Ready test-specification versions", "Real IPv6 frames on a real link, captured and decoded", "Regression runs on every build to catch IPv6 behaviour changes"],
+                     [("7", "IPv6 Core domains mapped, from base header to SLAAC"), ("5", "IPv6 Ready Logo programme categories aligned"),
+                      ("5", "stages, from conformance to pre-certification"), ("0", "logos conferred. Official testing stays with approved labs")],
+                     ("Request a briefing", mailto("V6Verity product briefing"))),
     }
-    for i, (slug, name, ic, domain, short) in enumerate(PRODUCTS[1:]):
-        tags = "".join(f"<li>{t}</li>" for t in detail[slug])
-        others.append(f"""<article class="card product-card accent-bar reveal d{(i % 2) + 1}">
-  <div class="pc-top"><div class="icon">{icon(ic)}</div><span class="domain">{domain}</span></div>
-  <h3><a href="{slug}.html">{name}</a></h3>
-  <p>{short}</p>
-  <ul class="tags">{tags}</ul>
-  <span class="text-link more" aria-hidden="true">Explore {name} {icon("arrow")}</span>
-</article>""")
+    tabs, slides = [], []
+    for i, (slug, name, ic, domain, _short) in enumerate(PRODUCTS):
+        flag, desc, points, figures, (cta, href) = showcase[slug]
+        on = i == 0
+        tabs.append(f'<button type="button" role="tab" class="ct" id="ct-{slug}" aria-controls="cs-{slug}" '
+                    f'aria-selected="{str(on).lower()}" tabindex="{0 if on else -1}">'
+                    f'<span class="ct-icon">{icon(ic)}</span><span class="ct-text"><span class="ct-name">{name}</span>'
+                    f'<span class="ct-domain">{domain}</span></span><span class="ct-progress" aria-hidden="true"></span></button>')
+        warm = ' class="warm"'
+        figs = "".join(f'<div class="mini-stat"><dt{warm if n % 3 else ""}>{v}</dt><dd>{d}</dd></div>'
+                       for n, (v, d) in enumerate(figures))
+        slides.append(f"""<div class="featured-product carousel-slide" role="tabpanel" id="cs-{slug}" aria-roledescription="slide" aria-label="{i + 1} of {len(PRODUCTS)}">
+        <div>
+          <p class="flag">{icon(ic)} {flag}</p>
+          <h3>{name}</h3>
+          <p>{desc}</p>
+          {checklist(points)}
+          <div class="btn-row">
+            <a class="btn btn-primary" href="{slug}.html">Explore {name} {icon("arrow")}</a>
+            <a class="btn btn-ghost" href="{href}">{cta}</a>
+          </div>
+        </div>
+        <dl class="mini-stats">{figs}</dl>
+      </div>""")
+    carousel = f"""<div class="carousel reveal" role="region" aria-roledescription="carousel" aria-label="SynapTek products" data-carousel>
+      <div class="carousel-bar">
+        <div class="carousel-tabs" role="tablist" aria-label="Products">{"".join(tabs)}</div>
+        <div class="carousel-controls">
+          <button type="button" class="cc-btn" data-carousel-toggle aria-label="Pause automatic rotation">{icon("pause", "i-pause")}{icon("play", "i-play")}</button>
+          <button type="button" class="cc-btn" data-carousel-prev aria-label="Previous product">{icon("chevl")}</button>
+          <button type="button" class="cc-btn" data-carousel-next aria-label="Next product">{icon("chevr")}</button>
+        </div>
+      </div>
+      <div class="carousel-viewport" aria-live="off">
+        <div class="carousel-track">
+      {"".join(slides)}
+        </div>
+      </div>
+    </div>"""
 
     values = [
         ("scale", "Honest by design",
@@ -440,8 +501,8 @@ def build_home():
       <h1 id="hero-title">Assurance you can evidence. <span class="accent">Compliance you can defend.</span></h1>
       <p class="lead">SynapTek builds assurance platforms for connected devices, networks and digital public services, so every claim you make traces back to evidence.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="covelens.html">Explore CoveLens {icon("arrow")}</a>
-        <a class="btn btn-ghost" href="#products">See all products</a>
+        <a class="btn btn-primary" href="#products">Explore our products {icon("arrow")}</a>
+        <a class="btn btn-ghost" href="{mailto("Request a SynapTek demo")}">Book a demo</a>
       </div>
       <ul class="proof-points">
         <li>{icon("check")}Standards-traceable reports</li>
@@ -466,26 +527,7 @@ def build_home():
     <div class="section-head reveal"><p class="eyebrow">Product portfolio</p><h2 id="products-title">One assurance mindset. Five specialised platforms.</h2>
       <p class="sub">From government websites to camera firmware and telecom protocol stacks, each SynapTek product turns testing into traceable, reviewable evidence.</p></div>
 
-    <article class="featured-product reveal">
-      <div>
-        <p class="flag">{icon("bolt")} Flagship · Digital public services</p>
-        <h3>CoveLens</h3>
-        <p>GIGW 3.0 and WCAG 2.2 accessibility scanning, guided manual testing and audit-ready evidence for government websites, from first scan to signed-off evidence.</p>
-        {checklist(["Automated pre-screening across all 50 GIGW Annexure II points", "Guided manual protocols with independent sign-off", "Integrity-hashed <em>gigw-pack</em> evidence bundles"])}
-        <div class="btn-row">
-          <a class="btn btn-primary" href="covelens.html">Explore CoveLens {icon("arrow")}</a>
-          <a class="btn btn-ghost" href="{mailto("CoveLens GIGW readiness pilot")}">Book a pilot</a>
-        </div>
-      </div>
-      <dl class="mini-stats">
-        <div class="mini-stat"><dt>50/50</dt><dd>GIGW accessibility points in every report</dd></div>
-        <div class="mini-stat"><dt class="warm">46</dt><dd>points with guided manual protocols</dd></div>
-        <div class="mini-stat"><dt class="warm">10,000</dt><dd>link destinations checked per scan</dd></div>
-        <div class="mini-stat"><dt>0</dt><dd>automated “pass” claims. Humans sign off</dd></div>
-      </dl>
-    </article>
-
-    <div class="grid-2">{"".join(others)}</div>
+    {carousel}
   </div>
 </section>
 
