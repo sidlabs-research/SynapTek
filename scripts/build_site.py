@@ -4,6 +4,7 @@
 Shared header, footer and components live here once. CSS and JS in site/assets are edited directly.
 Usage: python3 scripts/build_site.py
 """
+import hashlib
 import os
 import re
 import sys
@@ -15,6 +16,12 @@ EMAIL = "admin@synap-tek.com"
 SITE_URL = "https://synap-tek.com/"
 SITEMAP_PAGES = ["index.html", "covelens.html", "firmguard.html", "certforge.html", "wirefault.html", "v6verity.html"]
 YEAR = "2026"
+
+
+def asset(path):
+    # Content-hash query string, so a deploy that changes CSS/JS bypasses browser and Cloudflare caches.
+    with open(os.path.join(OUT, path), "rb") as fh:
+        return f"{path}?v={hashlib.sha256(fh.read()).hexdigest()[:10]}"
 
 
 def mailto(subject):
@@ -142,7 +149,7 @@ def head(title, desc, page, fname):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="{asset("assets/css/styles.css")}">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -225,7 +232,7 @@ def footer():
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js" defer></script>
+<script src="{asset("assets/js/main.js")}" defer></script>
 </body>
 </html>
 """
