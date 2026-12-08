@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wirefault: protocol fuzzing for NCCS ITSAR | SynapTek</title>
+  <meta name="description" content="Wirefault by SynapTek: protocol fuzzing and robustness testing for telecom security assurance, mapped to NCCS ITSAR clauses with an open protocol-model DSL.">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SynapTek">
+  <meta property="og:title" content="Wirefault: protocol fuzzing for NCCS ITSAR | SynapTek">
+  <meta property="og:description" content="Wirefault by SynapTek: protocol fuzzing and robustness testing for telecom security assurance, mapped to NCCS ITSAR clauses with an open protocol-model DSL.">
+  <link rel="canonical" href="https://sidlabs-research.github.io/SynapTek/wirefault.html">
+  <meta property="og:url" content="https://sidlabs-research.github.io/SynapTek/wirefault.html">
+  <meta property="og:image" content="https://sidlabs-research.github.io/SynapTek/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SynapTek: assurance you can evidence, compliance you can defend">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="SynapTek home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="11" fill="#132e52"/><path d="M11 27.5 20 12l9 15.5M11 27.5h18M20 12v9.5" fill="none" stroke="#00a89d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="12" r="3.8" fill="#f28c28"/><circle cx="11" cy="27.5" r="3.6" fill="#3fd1c6"/><circle cx="29" cy="27.5" r="3.6" fill="#3fd1c6"/><circle cx="20" cy="21.5" r="2.6" fill="#fff"/></svg><span>Synap<span class="tek">Tek</span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <nav class="nav-menu" id="nav-menu" aria-label="Main">
+      <ul class="nav-links">
+        <li>
+          <button type="button" data-dropdown-toggle aria-expanded="false" aria-controls="products-menu" aria-current="true">Products <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="dropdown" id="products-menu" hidden>
+            <li class="dd-featured"><a href="covelens.html"><span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/><path d="M7.5 10.5h6M10.5 7.5v6"/></svg></span><span><strong>CoveLens <span class="visually-hidden">(flagship)</span></strong><span class="dd-text">GIGW 3.0 and WCAG 2.2 accessibility scanning, guided manual testing and audit-ready evidence.</span></span></a></li><li><a href="firmguard.html"><span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.4-7.5 9.9-4.3-1.5-7.5-5.3-7.5-9.9V6z"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M12 6.8V9M12 15v2.2M6.8 12H9M15 12h2.2"/></svg></span><span><strong>FirmGuard</strong><span class="dd-text">Customer-hosted firmware security assurance for CCTV and IoT builders.</span></span></a></li><li><a href="certforge.html"><span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="5.5"/><path d="m9.6 9 1.7 1.7 3.2-3.2"/><path d="M8.3 13.4 7 21l5-2.6 5 2.6-1.3-7.6"/></svg></span><span><strong>CertForge</strong><span class="dd-text">Structured CCTV/IoT test, evaluation and certification-readiness.</span></span></a></li><li><a href="wirefault.html" aria-current="page"><span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12h3.5l2.5-6 4 13 3-9 2 4H22"/></svg></span><span><strong>Wirefault</strong><span class="dd-text">Protocol fuzzing and robustness testing mapped to NCCS ITSAR clauses.</span></span></a></li><li><a href="v6verity.html"><span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12m0 0-5.2 5.2M12 12l5.2 5.2"/></svg></span><span><strong>V6Verity</strong><span class="dd-text">IPv6 conformance, interoperability and IPv6 Ready Logo readiness.</span></span></a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#values">Values</a></li>
+        <li><a href="index.html#customers">Who we serve</a></li>
+        <li><a href="index.html#approach">Approach</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm" href="mailto:admin@synaptek.com?subject=Request%20a%20SynapTek%20demo">Book a demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li><a href="index.html#products">Products</a></li><li aria-current="page">Wirefault</li></ol></nav>
+    <div class="hero-grid">
+      <div>
+        <div class="product-badge"><span class="pb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12h3.5l2.5-6 4 13 3-9 2 4H22"/></svg></span><span class="pb-label">Networks &amp; telecom</span></div>
+        <h1 id="page-title">Wirefault</h1>
+        <p class="tagline">Protocol fuzzing and robustness testing mapped to NCCS ITSAR clauses.</p>
+        <p class="lead">Wirefault validates that network equipment behaves safely when it receives malformed, unexpected or hostile protocol input, and produces evidence where every test case traces back to an ITSAR clause.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="mailto:admin@synaptek.com?subject=Wirefault%20early%20access">Talk to us about early access <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#capabilities">Explore capabilities</a>
+        </div>
+        <ul class="proof-points"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Open protocol-model DSL</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"/></svg>ITSAR clause mapping</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Self-hosted</li></ul>
+      </div>
+      <div class="reveal d2"><div class="panel" role="img" aria-label="Illustration of a Wirefault robustness campaign: Robustness campaign"><div class="panel-head"><div class="panel-dots"><i></i><i></i><i></i></div><span class="panel-title">Robustness campaign</span><span class="panel-meta">Illustrative</span></div><div class="panel-row"><div class="pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12h3.5l2.5-6 4 13 3-9 2 4H22"/></svg></div><div><strong>SSHv2 server suite</strong><span>Model-aware anomaly in key exchange</span></div><em class="pill">Clause 2.9.1</em></div><div class="panel-row"><div class="pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l2-4 3 8 2-4h7"/></svg></div><div><strong>DUT health monitor</strong><span>ICMP · TCP probe · SNMP · serial console</span></div><em class="pill cool">Healthy</em></div><div class="panel-row"><div class="pr-icon alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M9 14.5l2 2 4-4"/></svg></div><div><strong>Evidence capture</strong><span>PCAP · minimised test case · triage</span></div><em class="pill warm">Traceable</em></div><div class="panel-foot"><span>suite: sshv2-server · role: server</span><span class="ok">✓ every case maps to an ITSAR clause</span></div></div></div>
+    </div>
+  </div>
+</section>
+<div class="tricolor" aria-hidden="true"></div>
+<section class="section" aria-labelledby="why-title">
+  <div class="container split center">
+    <div class="reveal">
+      <p class="eyebrow">Why Wirefault</p>
+      <h2 id="why-title">Robustness testing that survives accreditation</h2>
+      <p>NCCS ITSAR Section 9, Clause 2.9.1 requires that externally reachable services are “reasonably robust when receiving unexpected input”. Meeting it means fuzz testing across a wide set of telecom protocols, with evidence that stands up to scrutiny.</p>
+      <p>Accreditation covers a laboratory’s method and evidence rather than a specific tool, so what matters most is <strong>report defensibility</strong>: coverage, methodology and traceable results.</p>
+    </div>
+    <div class="card reveal d2">
+      <h3>What makes Wirefault different</h3>
+      <ul class="checklist"><li><strong>Open, documented protocol-model DSL:</strong> write your own suites, including custom and proprietary protocols.</li><li><strong>First-class ITSAR clause mapping</strong> rather than a reporting afterthought.</li><li><strong>Coverage-guided grey-box fuzzing</strong> against device firmware is on the roadmap.</li><li><strong>Self-hosted,</strong> inside your lab.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="capabilities" aria-labelledby="cap-title">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Platform</p><h2><span id="cap-title">Four pillars beyond a mutation engine</span></h2><p class="sub">Mutating bytes is the easy part. The hard part is a deliberately malformable stack for every protocol, and that is where Wirefault focuses.</p></div>
+    <div class="grid-4"><article class="card reveal d1 "><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></div><h3>Protocol models</h3><p>Structured, malformable grammars for each protocol and role, client or server, expressed in a documented DSL rather than compiled into the binary.</p></article><article class="card reveal d2 "><div class="icon warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/></svg></div><h3>Intelligent test generation</h3><p>Anomaly libraries combined with model-aware mutation, so inputs reach parsing and state-machine logic instead of being rejected at the first length check.</p></article><article class="card reveal d3 "><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l2-4 3 8 2-4h7"/></svg></div><h3>Execution and instrumentation</h3><p>Stateful sessions, raw L2/L3 injection, DUT health monitoring (ICMP, TCP probe, SNMP, serial), automated power-cycle recovery and full PCAP capture.</p></article><article class="card reveal d1 "><div class="icon warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M9 14.5l2 2 4-4"/></svg></div><h3>Analysis and reporting</h3><p>Crash triage, deduplication, test-case minimisation, a configurable scoring matrix, and reports where every test case traces to an ITSAR clause.</p></article></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="cov-title">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Target protocol coverage</p><h2><span id="cov-title">About 55 suites, scoped to the NCCS ITSAR mandated list</span></h2><p class="sub">Client and server roles are counted separately.</p></div>
+    <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Wirefault target protocol coverage">
+      <table>
+        <thead><tr><th scope="col">Group</th><th scope="col">Protocols</th></tr></thead>
+        <tbody><tr><th scope="row">Core networking</th><td>ARP, BGP4, DHCPv4/v6, DNS, ICMPv4/v6, IPv4/IPv6, IGMP v1/v2/v3, OSPFv2/v3, IS-IS, PIM, MPLS/LDP, TCP, UDP, VRRP v1/v2/v3</td></tr><tr><th scope="row">Time synchronisation</th><td>IEEE 1588 PTP (client and server), NTP (client and server)</td></tr><tr><th scope="row">Security and remote management</th><td>SSHv2, SNMPv3, NETCONF, SFTP, TLS 1.0–1.3, DTLS</td></tr><tr><th scope="row">Wi-Fi</th><td>DHCP, ICMP, ARP, NAT, TCP/UDP, LWAPP, CAPWAP, WPA2, WPA3/SAE, HTTPS</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" aria-labelledby="road-title">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Roadmap</p><h2><span id="road-title">A milestone plan built around what labs need</span></h2><p class="sub">Wirefault is in active development. Suites arrive in milestones, and M2 is the point where a lab can discharge its ITSAR obligations end to end.</p></div>
+    <ol class="steps" style="--cols: 3"><li class="step reveal"><span class="when">Milestone 1</span><h3>M1: MVP</h3><p>Platform core plus 15 suites: ARP, ICMP, IP, TCP/UDP, DHCP, DNS, NTP, SSHv2 and TLS 1.2/1.3.</p></li><li class="step reveal"><span class="when">Milestone 2</span><h3>M2: ITSAR-sufficient</h3><p>Adds routing, PTP, SNMPv3, NETCONF and SFTP for end-to-end ITSAR coverage.</p></li><li class="step reveal"><span class="when">Milestone 3</span><h3>M3: Full parity</h3><p>Complete Wi-Fi including WPA3/SAE and CAPWAP, plus hardening and scale.</p></li></ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="beyond-title">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Beyond compliance labs</p><h2><span id="beyond-title">ITSAR is the entry point, not the ceiling</span></h2><p class="sub">The same engine applies wherever robustness testing is mandated or explicitly recommended.</p></div>
+    <div class="grid-3"><article class="card reveal d1 "><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6.2L4.6 18.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9.2V3"/><path d="M7.2 15h9.6"/></svg></div><h3>Telecom test labs</h3><p>NCCS ITSAR robustness requirements for equipment evaluated by TSTLs and Conformity Assessment Bodies.</p></article><article class="card reveal d2 "><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12v9M8.5 21h7"/><circle cx="12" cy="10" r="2"/><path d="M8 6a5.7 5.7 0 0 0 0 8M16 6a5.7 5.7 0 0 1 0 8M5.2 3.2a9.7 9.7 0 0 0 0 13.6M18.8 3.2a9.7 9.7 0 0 1 0 13.6"/></svg></div><h3>Telecom vendors</h3><p>3GPP TS 33.117 explicitly calls for robustness and fuzz testing, as do GSMA NESAS programmes.</p></article><article class="card reveal d3 "><div class="icon warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21V10l6 3.5V10l6 3.5V5h6v16z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></div><h3>Industrial and OT</h3><p>IEC 62443 and ISASecure CRT, the scheme with a formal recognised-tool process.</p></article><article class="card reveal d1 "><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/></svg></div><h3>Medical devices</h3><p>FDA premarket cybersecurity guidance names fuzz testing among expected methods.</p></article><article class="card reveal d2 "><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 17h14M4.5 17v-4.5L7 7h10l2.5 5.5V17"/><circle cx="8" cy="17" r="1.8"/><circle cx="16" cy="17" r="1.8"/></svg></div><h3>Automotive</h3><p>UN R155 and ISO/SAE 21434 recognise fuzzing as valid evidence.</p></article><article class="card reveal d3 "><div class="icon warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11A8 8 0 0 0 5.6 6.4L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.6l2.1-2.1"/><path d="M20.5 20.5v-5h-5"/></svg></div><h3>Vendor QA and CI</h3><p>Robustness regression testing in engineering pipelines, using the same protocol stack.</p></article></div>
+  </div>
+</section>
+<section class="section tight" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta reveal">
+      <div>
+        <p class="eyebrow">Next step</p>
+        <h2 id="cta-title">Help shape Wirefault as an early-access partner.</h2>
+        <p>Telecom labs, CABs and equipment vendors: tell us which protocols and clauses matter most to you.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="mailto:admin@synaptek.com?subject=Wirefault%20early%20access">Talk to us about early access <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="index.html#products">All products</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="tricolor" aria-hidden="true"></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SynapTek home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="11" fill="#132e52"/><path d="M11 27.5 20 12l9 15.5M11 27.5h18M20 12v9.5" fill="none" stroke="#00a89d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="12" r="3.8" fill="#f28c28"/><circle cx="11" cy="27.5" r="3.6" fill="#3fd1c6"/><circle cx="29" cy="27.5" r="3.6" fill="#3fd1c6"/><circle cx="20" cy="21.5" r="2.6" fill="#fff"/></svg><span>Synap<span class="tek">Tek</span></span></a>
+        <p>Assurance and compliance engineering for connected devices, networks and digital public services.</p>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul><li><a href="covelens.html">CoveLens</a></li><li><a href="firmguard.html">FirmGuard</a></li><li><a href="certforge.html">CertForge</a></li><li><a href="wirefault.html">Wirefault</a></li><li><a href="v6verity.html">V6Verity</a></li></ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="index.html#values">Our values</a></li>
+          <li><a href="index.html#customers">Who we serve</a></li>
+          <li><a href="index.html#approach">How we engage</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get in touch</h2>
+        <ul>
+          <li><a href="mailto:admin@synaptek.com">admin@synaptek.com</a></li>
+          <li><a href="mailto:admin@synaptek.com?subject=CoveLens%20GIGW%20readiness%20pilot">Book a GIGW readiness pilot</a></li>
+          <li><a href="mailto:admin@synaptek.com?subject=Partnership%20enquiry">Partnerships</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> SynapTek. All rights reserved.</p>
+      <p>SynapTek products provide testing, pre-screening and evidence management. They do not issue certifications or replace accredited audits.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
