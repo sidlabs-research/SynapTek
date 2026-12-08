@@ -99,4 +99,75 @@
 
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  // Tabbed product carousel (WAI-ARIA APG pattern). The active tab's progress
+  // animation drives auto-advance, so hover-pause and resume stay in sync.
+  var carousel = document.querySelector("[data-carousel]");
+  if (carousel) {
+    var tabs = [].slice.call(carousel.querySelectorAll('[role="tab"]'));
+    var slides = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+    var track = carousel.querySelector(".carousel-track");
+    var tablist = carousel.querySelector('[role="tablist"]');
+    var viewport = carousel.querySelector(".carousel-viewport");
+    var toggle = carousel.querySelector("[data-carousel-toggle]");
+    var current = 0;
+
+    var setPlaying = function (on) {
+      carousel.classList.toggle("is-playing", on);
+      toggle.setAttribute("aria-label", on ? "Pause automatic rotation" : "Start automatic rotation");
+      viewport.setAttribute("aria-live", on ? "off" : "polite");
+    };
+
+    var show = function (index, focusTab) {
+      current = (index + tabs.length) % tabs.length;
+      tabs.forEach(function (tab, n) {
+        var on = n === current;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        tab.classList.remove("is-timing");
+        slides[n].inert = !on;
+      });
+      track.style.setProperty("--i", current);
+      void tabs[current].offsetWidth; // restart the progress animation
+      tabs[current].classList.add("is-timing");
+      var tab = tabs[current];
+      if (tablist.scrollWidth > tablist.clientWidth) {
+        tablist.scrollTo({ left: tab.offsetLeft - tablist.offsetLeft - 4, behavior: "smooth" });
+      }
+      if (focusTab) tab.focus();
+    };
+
+    var stopAndShow = function (index, focusTab) {
+      setPlaying(false);
+      show(index, focusTab);
+    };
+
+    tabs.forEach(function (tab, n) {
+      tab.addEventListener("click", function () { stopAndShow(n); });
+    });
+    tablist.addEventListener("keydown", function (e) {
+      var keys = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: tabs.length - 1 };
+      if (!(e.key in keys)) return;
+      e.preventDefault();
+      stopAndShow(keys[e.key], true);
+    });
+    carousel.querySelector("[data-carousel-prev]").addEventListener("click", function () { stopAndShow(current - 1); });
+    carousel.querySelector("[data-carousel-next]").addEventListener("click", function () { stopAndShow(current + 1); });
+    toggle.addEventListener("click", function () {
+      setPlaying(!carousel.classList.contains("is-playing"));
+    });
+
+    // Keyboard focus inside the carousel stops rotation until the user restarts it.
+    carousel.addEventListener("focusin", function (e) {
+      if (e.target !== toggle) setPlaying(false);
+    });
+    carousel.addEventListener("mouseenter", function () { carousel.classList.add("is-hovered"); });
+    carousel.addEventListener("mouseleave", function () { carousel.classList.remove("is-hovered"); });
+    carousel.addEventListener("animationend", function (e) {
+      if (e.target.classList.contains("ct-progress") && carousel.classList.contains("is-playing")) show(current + 1);
+    });
+
+    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    show(0);
+  }
 })();
