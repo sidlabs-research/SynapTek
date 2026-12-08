@@ -10,7 +10,7 @@ import sys
 from urllib.parse import quote
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
-EMAIL = "admin@synaptek.com"
+EMAIL = "admin@synap-tek.com"
 # Public base URL of the deployed site. Change this one value if the site moves to a custom domain.
 SITE_URL = "https://synap-tek.com/"
 SITEMAP_PAGES = ["index.html", "covelens.html", "firmguard.html", "certforge.html", "wirefault.html", "v6verity.html"]
