@@ -5,11 +5,15 @@ Shared header, footer and components live here once. CSS and JS in site/assets a
 Usage: python3 scripts/build_site.py
 """
 import os
+import re
 import sys
 from urllib.parse import quote
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 EMAIL = "admin@synaptek.com"
+# Public base URL of the deployed site. Change this one value if the site moves to a custom domain.
+SITE_URL = "https://sidlabs-research.github.io/SynapTek/"
+SITEMAP_PAGES = ["index.html", "covelens.html", "firmguard.html", "certforge.html", "wirefault.html", "v6verity.html"]
 YEAR = "2026"
 
 
@@ -105,8 +109,13 @@ PRODUCTS = [
 
 
 # ---------------------------------------------------------------- chrome
-def head(title, desc, page):
+def head(title, desc, page, fname):
     full = title if page == "index" else f"{title} | SynapTek"
+    url = SITE_URL if fname == "index.html" else SITE_URL + fname
+    if page == "404":
+        meta = '<meta name="robots" content="noindex">'
+    else:
+        meta = f'<link rel="canonical" href="{url}">\n  <meta property="og:url" content="{url}">'
     return f"""<!doctype html>
 <html lang="en-IN">
 <head>
@@ -119,6 +128,12 @@ def head(title, desc, page):
   <meta property="og:site_name" content="SynapTek">
   <meta property="og:title" content="{full}">
   <meta property="og:description" content="{desc}">
+  {meta}
+  <meta property="og:image" content="{SITE_URL}assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SynapTek: assurance you can evidence, compliance you can defend">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -329,7 +344,10 @@ def cta_block(title, text, primary, secondary=None, eyebrow="Next step"):
 
 
 def page(fname, title, desc, slug, body):
-    html = head(title, desc, slug) + header(slug) + '<main id="main" tabindex="-1">\n' + body + "</main>\n" + footer()
+    html = head(title, desc, slug, fname) + header(slug) + '<main id="main" tabindex="-1">\n' + body + "</main>\n" + footer()
+    if slug == "404":
+        # 404.html is served for missing paths at any depth, so its own links and assets must be absolute.
+        html = re.sub(r'(href|src)="(?!https?:|mailto:|#|data:)([^"]+)"', lambda m: f'{m.group(1)}="{SITE_URL}{m.group(2)}"', html)
     with open(os.path.join(OUT, fname), "w", encoding="utf-8") as fh:
         fh.write(html)
 
@@ -1238,6 +1256,11 @@ def build_assets():
     os.makedirs(os.path.join(OUT, "assets", "img"), exist_ok=True)
     with open(os.path.join(OUT, "assets", "img", "favicon.svg"), "w") as fh:
         fh.write(fav)
+    urls = "".join(f"  <url><loc>{SITE_URL if p == 'index.html' else SITE_URL + p}</loc></url>\n" for p in SITEMAP_PAGES)
+    with open(os.path.join(OUT, "sitemap.xml"), "w") as fh:
+        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+    with open(os.path.join(OUT, "robots.txt"), "w") as fh:
+        fh.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
 
 
 if __name__ == "__main__":

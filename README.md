@@ -35,7 +35,15 @@ python3 -m http.server 8000 --directory site
 
 ## Deployment
 
-In **Settings → Pages**, set the source to **GitHub Actions**. Each merge to `main` that changes `site/` then publishes automatically. You can also run the workflow manually from the Actions tab.
+The site is live at **https://sidlabs-research.github.io/SynapTek/**. GitHub Pages deploys from GitHub Actions, and each merge to `main` that changes `site/` publishes automatically. You can also run the workflow manually from the Actions tab.
+
+Canonical URLs, Open Graph tags, `sitemap.xml`, `robots.txt` and the absolute links in `404.html` all come from `SITE_URL` in `scripts/build_site.py`. If the site moves to a custom domain:
+
+1. Update `SITE_URL` and regenerate the HTML.
+2. Set the custom domain under **Settings → Pages**.
+3. Point DNS at GitHub Pages.
+
+The social preview image (`site/assets/img/og-image.png`) is a static 1200×630 PNG.
 
 ## Content guidelines
 
