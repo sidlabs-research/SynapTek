@@ -35,13 +35,19 @@ python3 -m http.server 8000 --directory site
 
 ## Deployment
 
-The site is live at **https://sidlabs-research.github.io/SynapTek/**. GitHub Pages deploys from GitHub Actions, and each merge to `main` that changes `site/` publishes automatically. You can also run the workflow manually from the Actions tab.
+The site is live at **https://synap-tek.com/** (`www.synap-tek.com` redirects to it). GitHub Pages deploys from GitHub Actions, and each merge to `main` that changes `site/` publishes automatically. You can also run the workflow manually from the Actions tab. The custom domain is set under **Settings → Pages**. Because the site deploys from Actions, there is no `CNAME` file.
 
-Canonical URLs, Open Graph tags, `sitemap.xml`, `robots.txt` and the absolute links in `404.html` all come from `SITE_URL` in `scripts/build_site.py`. If the site moves to a custom domain:
+Canonical URLs, Open Graph tags, `sitemap.xml`, `robots.txt` and the absolute links in `404.html` all come from `SITE_URL` in `scripts/build_site.py`. If the domain changes, update `SITE_URL`, regenerate the HTML, and update the custom domain in Pages settings.
 
-1. Update `SITE_URL` and regenerate the HTML.
-2. Set the custom domain under **Settings → Pages**.
-3. Point DNS at GitHub Pages.
+DNS for synap-tek.com is hosted on Cloudflare. All records are **DNS only** (grey cloud), so GitHub can issue and renew the HTTPS certificate:
+
+| Type | Name | Content |
+|------|------|---------|
+| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| AAAA | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+| CNAME | `www` | `sidlabs-research.github.io` |
+
+The MX and SPF records for email are separate and must be kept.
 
 The social preview image (`site/assets/img/og-image.png`) is a static 1200×630 PNG.
 
